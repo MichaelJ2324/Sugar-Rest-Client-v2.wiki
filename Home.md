@@ -48,7 +48,7 @@ $SugarAPI->setCredentials($authCredentials);
 <li>client_id = sugar</li>
 <li>client_secret = '' (blank)</li>
 </ul>
-It is recommended that you configure a new OAuth Key and Secret for the REST PHP Client in your SugarCRM application, as outlined in the [Support Documentation](https://support.sugarcrm.com/Documentation/Sugar_Versions/7.6/Ent/Administration_Guide/System/#Creating_OAuth_Keys)
+It is recommended that you configure a new OAuth Key and Secret for the REST PHP Client in your SugarCRM application, as outlined in the <a href='https://support.sugarcrm.com/Documentation/Sugar_Versions/7.6/Ent/Administration_Guide/System/#Creating_OAuth_Keys' target='_blank'>Support Documentation</a>
 </blockquote>
 
 Once authentication credentials are configured, you can Login to your SugarCRM application server, by simply calling the <code>login()</code> method on the SugarAPI Client.
