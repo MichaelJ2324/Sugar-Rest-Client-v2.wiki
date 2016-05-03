@@ -66,7 +66,7 @@ Once you have authenticated to the SugarCRM application, you can call the variou
 A short example of usage is included below, which showcases how to call the dynamic method which is associated with an Endpoint, and how to pass data to the Endpoint and retrieve the response.
 
 Getting a List of 5 Account Records with a Filter using the <module>/filter POST API Endpoint:
-<code>
+<pre>
 $FilterEndpoint = $SugarAPI->filterRecords('Accounts');
 $data = array(
     'max_num' => 5,
