@@ -1,9 +1,9 @@
-* Home
-* Architecture
- * Clients
- * Endpoints
- * Requests
- * Responses
+* [Home](Home)
+* [Architecture](Architecture)
+ * [Client](Architecture#Client)
+ * [Endpoint](Architecture#Endpoint)
+ * [Request](Architecture#Request)
+ * [Response](Architecture#Response)
 * SugarAPI Client
  * Installation
  * Usage
