@@ -1,11 +1,10 @@
 * [Home](Home)
 * [Architecture](Architecture)
- * [Client](Architecture#Client)
- * [Endpoint](Architecture#Endpoint)
- * [Request](Architecture#Request)
- * [Response](Architecture#Response)
-* SugarAPI Client
- * Installation
- * Usage
- * Customization
- * Change Log
+ * [Client](Architecture#client)
+ * [Endpoint](Architecture#endpoint)
+ * [Request](Architecture#request)
+ * [Response](Architecture#response)
+* [SugarAPI Client](Home#usage)
+ * [Installation](Installation)
+ * [Endpoints](Endpoints)
+ * [Customization](Customization)
