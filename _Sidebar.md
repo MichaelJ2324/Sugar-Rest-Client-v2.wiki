@@ -4,7 +4,7 @@
  * [Endpoint](Architecture#endpoint)
  * [Request](Architecture#request)
  * [Response](Architecture#response)
-* [SugarAPI Client](Home#basic-usage)
+* [SugarAPI Client](SugarAPI-Client)
  * [Installation](Installation)
  * [Endpoints](Endpoints)
  * [Customization](Customization)
