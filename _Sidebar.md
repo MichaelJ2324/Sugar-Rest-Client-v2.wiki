@@ -6,5 +6,8 @@
  * [Response](Architecture#response)
 * [SugarAPI Client](SugarAPI-Client)
  * [Installation](Installation)
+ * [Authentication](Authentication)
  * [Endpoints](Endpoints)
  * [Customization](Customization)
+
+ 
