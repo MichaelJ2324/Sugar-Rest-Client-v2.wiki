@@ -2,14 +2,14 @@
 
 ##Architecture
 There are four main components to the PHP REST Client
-* [Client](Architecture/Clients)
+* [Client](Architecture#clients)
  * The main object used to make calls to the API. It authenticates and manages authentication to the API throughout the usage of the Object lifespan.
-* [Endpoint](Architecture/Endpoints)
- * A specific Endpoint of the API. Manages the Endpont URL, Data, Request and Response.
-* [Requests](Architecture/Requests)
- * An object for manipulating Curl, without having to dig into Curl intself. 
-* [Response](Architecture/Responses)
- * An object for manipulating the Curl Response
+* [Endpoint](Architecture#endpoint)
+ * A specific Endpoint of the API. Manages the Endpoint URL, Data, Request and Response.
+* [Requests](Architecture#request)
+ * An object for manipulating Curl, without having to dig into Curl itself.
+* [Response](Architecture#response)
+ * An object for manipulating the Curl Response, and providing a way to customize and process the data received in a meaningful way.
 
 These four areas are designated by the folder structure in the <code>src/</code> directory of the repository.
 
@@ -31,25 +31,7 @@ Composer will autoload the entire Client library into the <code>SugarAPI\SDK</co
 
 ###Authentication
 Once the object is setup in code, you will need to set the credentials being used to authenticate to the SugarCRM application. 
-In the above code, during instantiation the authentication credentials of username and password were passed as the second parameter, which would have configured the SugarAPI Client for authentication. However if they are not passed during instantiation, you can use the <code>setCredentials()</code> method on the SugarAPI Client to setup the authentication details, as follows:
-<pre>
-$authCredentials = array(
-    'client_id' => $client_id,
-    'client_secret' => $client_secret,
-    'username' => $password,
-    'password' => $username,
-    'platform' => 'base'
-);
-$SugarAPI->setCredentials($authCredentials);
-</pre>
-<blockquote>Please note that by default the included SugarAPI Client uses the following authentication settings
-<ul>
-<li>platform = api</li>
-<li>client_id = sugar</li>
-<li>client_secret = '' (blank)</li>
-</ul>
-It is recommended that you configure a new OAuth Key and Secret for the REST PHP Client in your SugarCRM application, as outlined in the <a href='https://support.sugarcrm.com/Documentation/Sugar_Versions/7.6/Ent/Administration_Guide/System/#Creating_OAuth_Keys' target='_blank'>Support Documentation</a>
-</blockquote>
+In the above code, during instantiation the authentication credentials of username and password were passed as the second parameter, which would have configured the SugarAPI Client for authentication. However if they are not passed during instantiation, you can use the <code>setCredentials()</code> method on the SugarAPI Client to setup the authentication credentials. See the [Authentication](Authentication) page for further details and usage surrounding the Rest Client and authentication to a SugarCRM server.
 
 Once authentication credentials are configured, you can Login to your SugarCRM application server, by simply calling the <code>login()</code> method on the SugarAPI Client.
 <pre>
@@ -57,7 +39,7 @@ try{
     $SugarAPI->login();
 }catch(SugarAPI\SDK\Exception\Authentication\AuthenticationException $ex){
     //A failed authentication attempt will throw an AuthenticationException with a message on the error returned from the SugarCRM server
-    echo "Failed to authenticate to $server. Message ".$ex->getMessage();
+    echo "Failed to authenticate to server. Message ".$ex->getMessage();
 }
 </pre>
 
@@ -94,7 +76,7 @@ $response = $FilterEndpoint->execute($data)->getResponse();
 if ($response->getStatus()=='200'){
     echo $response->getBody();
 }else{
-    if (!$response->getError()){
+    if ($response->getError() === FALSE){
         //Non 200 response code received from SugarCRM application
         echo $response->getBody();
     }else{
