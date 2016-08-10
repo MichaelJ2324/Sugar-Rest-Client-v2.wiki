@@ -1,8 +1,8 @@
 #Architecture
-The same [architecture](Architecture) used for the entire REST PHP Client is used, however the implementation of that architecture applies a few changes to make usage of the included SugarAPI client more intuitive to the flow of SugarCRM. The changes in implementation are documented below.
+The same [architecture](Architecture/Overview) used for the entire REST PHP Client is used, however the implementation of that architecture applies a few changes to make usage of the included SugarAPI client more intuitive to the flow of SugarCRM. The changes in implementation are documented below.
 
 ##Client
-<code>SugarAPI\SDK\SugarAPI</code> extends from <code>SugarAPI\SDK\Client\Abstracts\AbstractClient</code>. The Abstract implementation provided and the SugarAPI implementation provide the following changes from the base Interface:
+<code>SugarAPI\SDK\SugarAPI</code> extends from <code>SugarAPI\SDK\Client\Abstracts\AbstractSugarClient</code>. The Abstract implementation provided and the SugarAPI implementation provide the following changes from the base Interface:
 
 ###Methods
 ####__construct(string $server, array $credentials = array())
