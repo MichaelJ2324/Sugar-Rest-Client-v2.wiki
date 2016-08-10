@@ -163,6 +163,7 @@ Static method to remove an authentication token from storage
 There are two Abstract Clients included in the Rest PHP Client Framework.
 
 | Name | Description |
+| -----| ----------- |
 | <code>SugarAPI\SDK\Client\Abstracts\AbstractClient</code> | A generic client implementation, that can be extended and altered for use with any Rest API |
 | <code>SugarAPI\SDK\Client\Abstracts\AbstractSugarClient</code> | Extends the <code>AbstractClient</code> and implements all required logic to work strictly with the Sugar 7 REST API. Autoload's all of the Endpoint Objects for Sugar's API |
 
@@ -170,6 +171,7 @@ There are two Abstract Clients included in the Rest PHP Client Framework.
 There is one included Client implementation with the REST PHP Client.
 
 | Name | Description |
+| -----| ----------- |
 | <code>SugarAPI\SDK\SugarAPI</code> | Extends the <code>AbstractSugarClient</code>, for quick use to access any Sugar REST API |
 
 Please see the [SugarAPI Client](SugarClientOverview) documentation for further instructions on usage.
