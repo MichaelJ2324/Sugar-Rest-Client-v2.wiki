@@ -61,7 +61,7 @@ Refresh the authentication token used by the client
 | ---- | ----------- |
 | SugarAPI\SDK\Exception\Authentication\AuthenticationException | For any errors returned from Token Refresh API Endpoint |
 
-####registerEndpoint($function,$Endpoint)
+###registerEndpoint($function,$Endpoint)
 Register an Endpoint Object to a function/method name on the Client
 ####Arguments
 | Name  | Type | Description |
