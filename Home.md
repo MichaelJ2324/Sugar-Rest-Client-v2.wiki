@@ -2,13 +2,13 @@
 
 ##Architecture
 There are four main components to the PHP REST Client
-* [Client](Architecture/Client)
+* [Client](Client)
  * The main object used to make calls to the API. It authenticates and manages authentication to the API throughout the usage of the Object lifespan.
-* [Endpoint](Architecture/Endpoint)
+* [Endpoint](Endpoint)
  * A specific Endpoint of the API. Manages the Endpoint URL, Data, Request and Response.
-* [Requests](Architecture/Request)
+* [Requests](Request)
  * An object for manipulating Curl, without having to dig into Curl itself.
-* [Response](Architecture/Response)
+* [Response](Response)
  * An object for manipulating the Curl Response, and providing a way to customize and process the data received in a meaningful way.
 
 These four areas are designated by the folder structure in the <code>src/</code> directory of the repository.
@@ -44,7 +44,7 @@ try{
 </pre>
 
 ##Using Endpoints
-Once you have authenticated to the SugarCRM application, you can call the various methods outlined in the [Endpoints](SugarClient/Endpoints) documentation.
+Once you have authenticated to the SugarCRM application, you can call the various methods outlined in the [Endpoints](SugarEndpoints) documentation.
 A short example of usage is included below, which showcases how to call the dynamic method which is associated with an Endpoint, and how to pass data to the Endpoint and retrieve the response.
 
 Getting a List of 5 Account Records with a Filter using the <module>/filter POST API Endpoint:
