@@ -1,39 +1,115 @@
 #CRUD Methods
-- Create Module Records
- - \<module\> - POST
- <pre>
-    $SugarAPI = new \SugarAPI\SDK\SugarAPI();
-    $SugarAPI->login();
-    $SugarAPI->createRecord($module)->execute($record);
- </pre>
-- Read Module Records
- - \<module\>/:record - GET
- <pre>
-    $SugarAPI = new \SugarAPI\SDK\SugarAPI();
-    $SugarAPI->login();
-    $SugarAPI->getRecord($module,$recordID)->execute();
- </pre>
-- List Module Records, and Filter Records using the Filter API
- - \<module\>/filter - POST
- <pre>
-    $SugarAPI = new \SugarAPI\SDK\SugarAPI();
-    $SugarAPI->login();
-    $SugarAPI->filterRecords($module)->execute($filterParams);
-  </pre>
-- Update Module Records
- - \<module\>/:record - PUT
- <pre>
-    $SugarAPI = new \SugarAPI\SDK\SugarAPI();
-    $SugarAPI->login();
-    $SugarAPI->updateRecord($module,$recordID)->execute($updatedData);
- </pre>
-- Delete Module Records
- - \<module\>/:record - DELETE
- <pre>
-    $SugarAPI = new \SugarAPI\SDK\SugarAPI();
-    $SugarAPI->login();
-    $SugarAPI->deleteRecord($module,$recordID)->execute();
- </pre>
+##createRecord($module)
+Create a record within a given module
+Utilizes the  [\<module\> - POST](https://support.sugarcrm.com/Documentation/Sugar_Developer/Sugar_Developer_Guide_7.7/Integration/Web_Services/v10/Endpoints/module_POST/) API Endpoint
+###Arguments
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| $module | ___string___ | The Sugar module you wish to create a record |
+###Execution
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| $record | ___array___ | An associative array defining the module fields and their values for the new record |
+
+###Example
+<pre>
+$module = 'Accounts';
+$record = array(
+    'name' => 'Test Account',
+    'account_type' => 'Customer'
+);
+$SugarAPI = new \SugarAPI\SDK\SugarAPI($server,$creds);
+$SugarAPI->login();
+$SugarAPI->createRecord($module)->execute($record);
+</pre>
+
+##getRecord($module,$id)
+Retrieve a record from a module by its ID
+Utilizes the [\<module\>/:record - GET](https://support.sugarcrm.com/Documentation/Sugar_Developer/Sugar_Developer_Guide_7.7/Integration/Web_Services/v10/Endpoints/modulerecord_GET/) API Endpoint
+###Arguments
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| $module | ___string___ | The Sugar module of the record |
+| $id | ___string___ | The ID of the record you wish to retrieve |
+
+###Example
+<pre>
+$module = 'Accounts';
+$id = '12345'
+$SugarAPI = new \SugarAPI\SDK\SugarAPI();
+$SugarAPI->login();
+$SugarAPI->getRecord($module,$id)->execute();
+</pre>
+ 
+##filterRecords($module)
+Retrieve a list of module records, and filter those records using the Filter API
+Utilizes the [\<module\>/filter - POST](https://support.sugarcrm.com/Documentation/Sugar_Developer/Sugar_Developer_Guide_7.7/Integration/Web_Services/v10/Endpoints/modulefilter_POST/) API Endpoint
+###Arguments
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| $module | ___string___ | The Sugar module you wish to retrieve records from |
+###Execution
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| $filterArgs | ___array___ | An associative array defining the arguments for the Filter API. See above linked article on the API Endpoint for the available arguments |
+###Example
+<pre>
+$module = 'Accounts';
+$filterArgs = array(
+    'max_num' => 5,
+    'offset' => 0,
+    'filter' => array(
+        'name' => array(
+            $contains => 'test'
+        )
+    ),
+    fields => 'id,name,account_type'
+);
+$SugarAPI = new \SugarAPI\SDK\SugarAPI($server,$creds);
+$SugarAPI->login();
+$SugarAPI->filterRecords($module)->execute($filterArgs);
+</pre>
+  
+##updateRecord($module,$id)
+Update a specific record in a module
+Utilizes the [\<module\>/:record - PUT](https://support.sugarcrm.com/Documentation/Sugar_Developer/Sugar_Developer_Guide_7.7/Integration/Web_Services/v10/Endpoints/modulerecord_PUT/) API Endpoint
+###Arguments
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| $module | ___string___ | The Sugar module you wish to update a record in |
+| $id | ___string___ | The ID of the record |
+###Execution
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| $record | ___mixed___ | Could be an array or \StdClass Object that defines the record attributes that should be updated |
+###Example
+<pre>
+$module = 'Accounts';
+$id = '12345';
+$record = array(
+    'name' => 'Test updated'
+);
+$SugarAPI = new \SugarAPI\SDK\SugarAPI($server,$creds);
+$SugarAPI->login();
+$SugarAPI->updateRecord($module,$id)->execute($record);
+</pre>
+
+##deleteRecord($module,$id)
+Delete a specific record in a module
+Utilizes the [\<module\>/:record - DELETE](https://support.sugarcrm.com/Documentation/Sugar_Developer/Sugar_Developer_Guide_7.7/Integration/Web_Services/v10/Endpoints/modulerecord_DELETE/) API Endpoint
+###Arguments
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| $module | ___string___ | The Sugar module you wish to delete a record in |
+| $id | ___string___ | The ID of the record |
+###Example
+<pre>
+$module = 'Accounts';
+$id = '12345';
+$SugarAPI = new \SugarAPI\SDK\SugarAPI($server,$creds);
+$SugarAPI->login();
+$SugarAPI->deleteRecord($module,$id)->execute();
+</pre>
  
 #Authentication
 - Login

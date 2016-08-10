@@ -31,7 +31,8 @@ Composer will autoload the entire Client library into the <code>SugarAPI\SDK</co
 
 ###Authentication
 Once the object is setup in code, you will need to set the credentials being used to authenticate to the SugarCRM application. 
-In the above code, during instantiation the authentication credentials of username and password were passed as the second parameter, which would have configured the SugarAPI Client for authentication. However if they are not passed during instantiation, you can use the <code>setCredentials()</code> method on the SugarAPI Client to setup the authentication credentials. See the [Authentication](Authentication) page for further details and usage surrounding the Rest Client and authentication to a SugarCRM server.
+In the above code, during instantiation the authentication credentials of username and password were passed as the second parameter, which would have configured the SugarAPI Client for authentication. However if they are not passed during instantiation, you can use the <code>setCredentials()</code> method on the SugarAPI Client to setup the authentication credentials. 
+See the [Authentication](Authentication) page for further details and usage surrounding the Rest Client and authentication to a SugarCRM server.
 
 Once authentication credentials are configured, you can Login to your SugarCRM application server, by simply calling the <code>login()</code> method on the SugarAPI Client.
 <pre>

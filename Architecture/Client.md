@@ -1,5 +1,5 @@
 #Namespace
-SugarAPI\SDK\Client\
+SugarAPI\SDK\Client
 
 #Interface
 SugarAPI\SDK\Client\Interfaces\ClientInterface
