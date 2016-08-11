@@ -2,6 +2,7 @@ The following is the List of Sugar 7 REST API Endpoints that currently can be us
 although all methods can be used, some API methods may not exist for a particular version of Sugar 7 (i.e. [Bulk](SugarEndpoints#bulk)).<br>
 
 Each Endpoint listed documents the following criteria:
+
 1. The method to use on the Client Object make the API Request
 2. The arguments or Endpoint Options, which are required for usage. These arguments are used to populate the API Endpoint URL
 3. The Execution arguments, outline what data needs to be passed to the API Endpoint. The short-hand version of the data that needs to be passed is always outlined, however the full list of data that can be passed to any given Endpoint is listed in the associated SugarCRM API Endpoint documentation.
