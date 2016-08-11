@@ -7,7 +7,7 @@ Each Endpoint listed documents the following criteria:
 2. The arguments or Endpoint Options, which are required for usage. These arguments are used to populate the API Endpoint URL
 3. The Execution arguments, outline what data needs to be passed to the API Endpoint. The short-hand version of the data that needs to be passed is always outlined, however the full list of data that can be passed to any given Endpoint is listed in the associated SugarCRM API Endpoint documentation.
 4. An example showcasing the usage of the Endpoint from the provided SugarAPI Client.
-  * Please review the [Endpoint](Endpoint) and [Response](Response) documentation for further understanding of how to retrieve and utilize the responses from the API Endpoint.
+  * Please review the [Endpoint](Endpoint) and [Response](Response) documentation for further understanding of how to retrieve and utilize the responses from the API Endpoint after execution.
 
 #CRUD Methods
 Create, Read, Update and Delete records via the Sugar 7 REST API
@@ -315,7 +315,7 @@ $SugarAPI->linkRecords($module,$id,$relationship_link,$related_id)->execute();
 </pre>
 
 ##unlinkRecords($module,$id,$relationship_link,$related_id)
-Unlink the relationship between two records
+Unlink the relationship between two records.<br>
 Utilizes the [\<module\>/:record/link/:relationship/:record_id - DELETE](https://support.sugarcrm.com/Documentation/Sugar_Developer/Sugar_Developer_Guide_7.7/Integration/Web_Services/v10/Endpoints/modulerecordlinklink_nameremote_id_DELETE/) API Endpoint
 ###Class
 SugarAPI\SDK\Endpoint\DELETE\ModuleRecordLinkRecord
@@ -339,7 +339,7 @@ $SugarAPI->unlinkRecords($module,$id,$relationship_link,$related_id)->execute();
   
 #Global Search
 ##search()
-Search all modules of the system for a particular criteria
+Search all modules of the system for a particular criteria.<br>
 Utilizes the [search - GET](https://support.sugarcrm.com/Documentation/Sugar_Developer/Sugar_Developer_Guide_7.7/Integration/Web_Services/v10/Endpoints/search_GET/) API Endpoint
 ###Class
 SugarAPI\SDK\Endpoint\GET\Search
@@ -431,6 +431,7 @@ SugarAPI\SDK\Endpoint\GET\ModuleRecordFileField
 > ***Note*** This Endpoint utilizes a custom 'downloadTo()' method to set the download directory of the File Attachment, rather than passing data to the 'execute()' method.
 > If the download directory is not set, a temp directory is created to store the file using the PHP Temp directory functionality.
 > Please review the [File Response](Response#file) documentation for usage on how to retrieve the downloaded file.
+
 ###Example
 <pre>
 $module = 'Notes';
@@ -464,8 +465,8 @@ $SugarAPI->deleteFile($module,$id,$file_field)->execute();
 </pre>
  
 #Other Methods
-##favorte($module,$id)
-Mark a module record as a favorite
+##favorite($module,$id)
+Mark a module record as a favorite.<br>
 Utilizes the [\<module\>/:record/favorite - PUT](https://support.sugarcrm.com/Documentation/Sugar_Developer/Sugar_Developer_Guide_7.7/Integration/Web_Services/v10/Endpoints/modulerecordfavorite_PUT/) API Endpoint
 ###Class
 SugarAPI\SDK\Endpoint\PUT\ModuleRecordFavorite
@@ -484,7 +485,7 @@ $SugarAPI->favorite($module,$id)->execute();
 </pre>
 
 ##unfavortie($module,$id)
-Unmakr a module record as a favorite
+Unmark a module record as a favorite.<br>
 Utilizes the [\<module\>/:record/favorite - DELETE](https://support.sugarcrm.com/Documentation/Sugar_Developer/Sugar_Developer_Guide_7.7/Integration/Web_Services/v10/Endpoints/modulerecordfavorite_DELETE/) API Endpoint
 ###Class
 SugarAPI\SDK\Endpoint\DELETE\ModuleRecordFavorite
@@ -503,14 +504,12 @@ $SugarAPI->unfavorite($module,$id)->execute();
 </pre>
 
 ##ping()
-Ping the Sugar REST API
+Ping the Sugar REST API.<br>
 Utilizes the [ping - GET](https://support.sugarcrm.com/Documentation/Sugar_Developer/Sugar_Developer_Guide_7.7/Integration/Web_Services/v10/Endpoints/ping_GET/) API Endpoint
 ###Class
 SugarAPI\SDK\Endpoint\GET\Ping
 ###Example
 <pre>
-$module = 'Accounts';
-$id = '12345';
 $SugarAPI = new \SugarAPI\SDK\SugarAPI($server,$creds);
 $SugarAPI->login();
 $SugarAPI->ping()->execute();
