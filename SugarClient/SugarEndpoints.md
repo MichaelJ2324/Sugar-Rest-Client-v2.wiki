@@ -9,8 +9,9 @@ Each Endpoint listed documents the following criteria:
   * Please review the [Endpoint](Endpoint) and [Response](Response) documentation for further understanding of how to retrieve and utilize the responses from the API Endpoint.
 
 #CRUD Methods
+Create, Read, Update and Delete records via the Sugar 7 REST API
 ##createRecord($module)
-Create a record within a given module
+Create a record in a module.<br>
 Utilizes the  [\<module\> - POST](https://support.sugarcrm.com/Documentation/Sugar_Developer/Sugar_Developer_Guide_7.7/Integration/Web_Services/v10/Endpoints/module_POST/) API Endpoint
 ###Class
 SugarAPI\SDK\Endpoint\POST\Module
@@ -36,7 +37,7 @@ $SugarAPI->createRecord($module)->execute($record);
 </pre>
 
 ##getRecord($module,$id)
-Retrieve a record from a module by its ID
+Retrieve a record from a module by its ID.<br>
 Utilizes the [\<module\>/:record - GET](https://support.sugarcrm.com/Documentation/Sugar_Developer/Sugar_Developer_Guide_7.7/Integration/Web_Services/v10/Endpoints/modulerecord_GET/) API Endpoint
 ###Class
 SugarAPI\SDK\Endpoint\GET\ModuleRecord
@@ -55,7 +56,7 @@ $SugarAPI->getRecord($module,$id)->execute();
 </pre>
  
 ##filterRecords($module)
-Retrieve a list of module records, and filter those records using the Filter API
+Retrieve a list of module records, and filter those records using the Filter API.<br>
 Utilizes the [\<module\>/filter - POST](https://support.sugarcrm.com/Documentation/Sugar_Developer/Sugar_Developer_Guide_7.7/Integration/Web_Services/v10/Endpoints/modulefilter_POST/) API Endpoint
 ###Class
 SugarAPI\SDK\Endpoint\POST\ModuleFilter
@@ -86,7 +87,7 @@ $SugarAPI->filterRecords($module)->execute($filterArgs);
 </pre>
   
 ##updateRecord($module,$id)
-Update a specific record in a module
+Update a specific record in a module.<br>
 Utilizes the [\<module\>/:record - PUT](https://support.sugarcrm.com/Documentation/Sugar_Developer/Sugar_Developer_Guide_7.7/Integration/Web_Services/v10/Endpoints/modulerecord_PUT/) API Endpoint
 ###Class
 SugarAPI\SDK\Endpoint\PUT\ModuleRecord
@@ -112,7 +113,7 @@ $SugarAPI->updateRecord($module,$id)->execute($record);
 </pre>
 
 ##deleteRecord($module,$id)
-Delete a specific record in a module
+Delete a specific record in a module.<br>
 Utilizes the [\<module\>/:record - DELETE](https://support.sugarcrm.com/Documentation/Sugar_Developer/Sugar_Developer_Guide_7.7/Integration/Web_Services/v10/Endpoints/modulerecord_DELETE/) API Endpoint
 ###Class
 SugarAPI\SDK\Endpoint\DELETE\ModuleRecord

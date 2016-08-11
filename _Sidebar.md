@@ -7,7 +7,7 @@
 * [SugarAPI Client](SugarClientOverview)
  * [Installation](Installation)
  * [Authentication](Authentication)
- * [Endpoints](Endpoints)
+ * [Endpoints](SugarEndpoints)
  * [Customization](Customization)
 
  
