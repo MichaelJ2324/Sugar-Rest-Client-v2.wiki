@@ -4,6 +4,8 @@ SugarAPI\SDK\Endpoint\
 #Interface
 SugarAPI\SDK\Endpoint\Interfaces\EndpointInterface
 
+#Abstracts
+
 ##Methods
 ###setOptions();
 Set any options on the Endpoint that are needed to manage the url, data, requests, response any logic really
@@ -88,27 +90,39 @@ Execute the Endpoint Object, by sending the fully configured Request to the API 
 
 ###getOptions();
 Get the options configured on the Endpoint
-####Arguments
-|           Name        |     Type     |            Description                |
-| --------------------- | ------------ | ------------------------------------- |
-| <code>$Request</code>  | ___SugarAPI\SDK\Request\Interfaces\RequestInterface___ | The Request Object that is to be used by the Endpoint  |
 ####Returns
 | Type | Description |
 | ---- | ----------- |
-| ___self___ | The current Endpoint Object for method chaining  |
+| ___array___ | The options configured on the Endpoint Object |
 
 ###getUrl();
-<code>@return string</code><br>
 Get the full URL being used by the Endpoint
+####Returns
+| Type | Description |
+| ---- | ----------- |
+| ___string___ | The URL configured on the Endpoint Object |
 
 ###getData();
-<code>@return mixed</code><br>
 Get the data URL being used by the Endpoint
+####Returns
+| Type | Description |
+| ---- | ----------- |
+| ___array___ | The data configured on the Endpoint Object |
 
 ###getResponse();
-<code>@return ResponseInterface</code><br>
 Get the Response Object being used by the Endpoint
+####Returns
+| Type | Description |
+| ---- | ----------- |
+| ___SugarAPI\SDK\Response\Interfaces\ResponseInterface___ | The Response Object being used on the Endpoint Object |
 
 ###getRequest();
-<code>@return RequestInterface</code><br>
 Get the Request Object being used by the Endpoint
+####Returns
+| Type | Description |
+| ---- | ----------- |
+| ___SugarAPI\SDK\Request\Interfaces\RequestInterface___ | The Request Object being used on the Endpoint Object |
+
+#Implementations
+
+#Usage
