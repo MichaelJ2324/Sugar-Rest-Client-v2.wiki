@@ -14,7 +14,7 @@ array(
 </pre>
 Although it is pre-configured with a <code>client_id</code> of 'sugar' and <code>client_secret</code> of '', and these will work for any Sugar 7 application instance, it is recommended that you create new OAuth 2.0 Keys as outlined in the [SugarCRM documentation](https://support.sugarcrm.com/Documentation/Sugar_Versions/7.7/Pro/Administration_Guide/System/#Creating_OAuth_Keys).
 
-The SugarAPI Client is also setup so that the [<code>setCredentials()</code>](Client#setCredentials) method does not overwrite the credentials stored on the Client, but instead merges the credentials array passed into the method, with the currently configured.
+The SugarAPI Client is also setup so that the [<code>setCredentials()</code>](Client#setcredentials) method does not overwrite the credentials stored on the Client, but instead merges the credentials array passed into the method, with the currently configured.
 This is outlined in the [Client](Client) architecture overview, however the following code example showcases the usage.
 
 To set the credentials on the SugarAPI Client you can use the following methods:
@@ -29,7 +29,7 @@ $credentials = array(
 $SugarClient = new SugarAPI\SDK\SugarAPI($server,$credentials);
 </pre>
 
-2. Provide credentials via [<code>setCredentials()</code>](Client#setCredentials)
+2. Provide credentials via [<code>setCredentials()</code>](Client#setcredentials)
 <pre>
 $server = 'localhost';
 $credentials = array(
@@ -74,7 +74,7 @@ try{
     print $ex->getMessage();
 }
 </pre>
-The [<code>login()</code>](Client#login) method utilizes the [OAuth2Token](Endpoints#oauth2Token) Endpoint and if successful authentication occurs with the Sugar REST API, 
+The [<code>login()</code>](Client#login) method utilizes the [OAuth2Token](Endpoints#oauth2token) Endpoint and if successful authentication occurs with the Sugar REST API, 
 stores the authentication token on the Client. Please review the [Token Management](Authentication#token_management) section to understand how the Client utilizes 
 the token and understands if the Client is still authenticated.
 
@@ -83,7 +83,7 @@ the token and understands if the Client is still authenticated.
 
 ##Refresh Token
 When using the SugarAPI Client in your code, you may need to refresh the OAuth Token being used, so the client can continue use other Endpoints.
-Use the [<code>refreshToken()</code>](Client#logout) method on the SugarAPI Client to refresh the authentication token. 
+Use the [<code>refreshToken()</code>](Client#refreshtoken) method on the SugarAPI Client to refresh the authentication token. 
 <pre>
 try{
     if ($SugarClient->refreshToken()){
@@ -94,7 +94,7 @@ try{
     print $ex->getMessage();
 }
 </pre>
-The [<code>refreshToken()</code>](Client#refreshToken) method utilizes the [OAuth2Refresh](Endpoints#oauth2Refresh) Endpoint and if successful authentication occurs with the Sugar REST API, the Token on the Client is updated to reflect the new authentication token.
+The [<code>refreshToken()</code>](Client#refreshtoken) method utilizes the [OAuth2Refresh](Endpoints#oauth2refresh) Endpoint and if successful authentication occurs with the Sugar REST API, the Token on the Client is updated to reflect the new authentication token.
 
 ##Logout
 Lastly when finished with the SugarAPI Client in your code, you can use the [<code>logout()</code>](Client#logout) method on the Client to clear the current token, and let the Sugar application know you are logged out.
@@ -108,7 +108,7 @@ try{
     print $ex->getMessage();
 }
 </pre>
-The [<code>logout()</code>](Client#logout) method utilizes the [OAuth2Logout](Endpoints#oauth2Logout) Endpoint and if successful logout occurs with the Sugar REST API, the Token on the Client is set to NULL and removed from storage.
+The [<code>logout()</code>](Client#logout) method utilizes the [OAuth2Logout](Endpoints#oauth2logout) Endpoint and if successful logout occurs with the Sugar REST API, the Token on the Client is set to NULL and removed from storage.
 
 #Token Management
 ##Authentication Token
@@ -131,7 +131,7 @@ After successful authentication via the [<code>login()</code>](Client#login) met
 2. refresh_expiration
   * This is calculated based on the 'refresh_expires_in' property that is returned during login
 
-Once the Token is set on the Client it can be retrieved via the [<code>getToken()</code>](Client#getToken) method as follows:
+Once the Token is set on the Client it can be retrieved via the [<code>getToken()</code>](Client#gettoken) method as follows:
 <pre>
 $SugarAPI = new \SugarAPI\SDK\SugarAPI($server,$credentials);
 $SugarAPI->login();
@@ -147,7 +147,7 @@ print date('Y-m-d h:i:s',$Token->refresh_expiration);
 ##Check Authentication
 It is not entirely necessary to retrieve the token to view the expiration data, however. The Sugar REST PHP Client also provides an easy method to determine if the Client is still authenticated based on the calculated expiration properties.
 
-You can use the [<code>authenticated()</code>](Client#authentication) method to determine if the Client still has a valid authentication token.
+You can use the [<code>authenticated()</code>](Client#authenticated) method to determine if the Client still has a valid authentication token.
 <pre>
 $SugarAPI = new \SugarAPI\SDK\SugarAPI($server,$credentials);
 if ($SugarAPI->authenticated()){
@@ -158,8 +158,8 @@ if ($SugarAPI->authenticated()){
 ##Storage
 The Sugar REST PHP Client also provides three helper methods for storing the Token so that when using the Client in different areas of the same PHP process, you do not need to re-authenticate or worry about passing the same Client object or Token from one area of code to the next. All three methods are Static Methods, and utilize Late Static Binding to 'store' a Token in regards to a Client. You can also look at extending the Client and customizing these methods to to provide a true storage implementation so that authentication tokens can be persistent across multiple PHP processes. See the [Customization](Customization) documentation for a details.
 
-The [<code>storeToken()</code>](Client#storeToken) method is called after successful Login via the [<code>login()</code>](Client#login) method. Token's are 'stored' in the static property <code>$_STORED_TOKENS</code>, and by default use the 'client_id' in the Client credentials as its unique identifier.
+The [<code>storeToken()</code>](Client#storetoken) method is called after successful Login via the [<code>login()</code>](Client#login) method. Token's are 'stored' in the static property <code>$_STORED_TOKENS</code>, and by default use the 'client_id' in the Client credentials as its unique identifier.
 
-You can retrieve a stored token via the [<code>getStoredToken()</code>](Client#getStoredToken) method by passing in the corresponding 'client_id'. By default when the [<code>setCredentials()</code>](Client#setCredentials) method is called on the Client, it will utilize the [<code>getStoredToken()</code>](Client#getStoredToken) method and configure the Token on the Client, so that authentication does not need to be done again.
+You can retrieve a stored token via the [<code>getStoredToken()</code>](Client#getstoredtoken) method by passing in the corresponding 'client_id'. By default when the [<code>setCredentials()</code>](Client#setcredentials) method is called on the Client, it will utilize the [<code>getStoredToken()</code>](Client#getstoredtoken) method and configure the Token on the Client, so that authentication does not need to be done again.
 
-Lastly you can use the [<code>removeStoredToken()</code>](Client#removeStoredToken) method by passing in the corresponding 'client_id', when you wish to clear out an authentication token.
+Lastly you can use the [<code>removeStoredToken()</code>](Client#removestoredtoken) method by passing in the corresponding 'client_id', when you wish to clear out an authentication token.
