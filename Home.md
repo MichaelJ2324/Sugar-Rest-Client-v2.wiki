@@ -21,7 +21,8 @@ As of right now, version 1.x is being maintained, and in order for the Sugar RES
 
 As far as adding functionality goes, if you would like other Endpoints that are not already included in the Sugar REST PHP Client, we would be more than happy to add those in for version 1.x. What we will not do with version 1.x, is alter the current usages of Endpoints (such as their dynamic function names), as we want to maintain backwards compatibility with any code that may be using the framework. You can submit an feature requests via the [Github Issues](https://github.com/sugarcrm/rest-php-client/issues) page as well.
 
-Lastly, if you see any documentation that is incorrect in the Wiki, please [submit an issue](https://github.com/sugarcrm/rest-php-client/issues). Unfortunately the Wiki is not open to public editing, however if you submit an issue, and you are proposing a change to the documentation, you can...
+Lastly, if you see any documentation that is incorrect in the Wiki, please [submit an issue](https://github.com/sugarcrm/rest-php-client/issues). Unfortunately the Wiki is not open to public editing, however if you submit an issue, and you are proposing a change to the documentation, you can do the following:
+
 1. Pull the wiki down via Git
 2. Sync to your own fork
 3. Make your changes to the documentation
