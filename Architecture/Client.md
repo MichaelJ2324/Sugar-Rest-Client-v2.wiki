@@ -145,7 +145,7 @@ for subsequent uses of the same Client in the same PHP process
 | ---- | ----------- |
 | ___boolean___ | Whether or not storage of the token completed  |
 
-###::getStoredToken($client_id)
+###::getStoredToken()
 Static method to get the stored authentication token for a particular Client
 ####Arguments
 | Name  | Type | Description |
@@ -176,13 +176,13 @@ Set credentials utilizes the same <code>Array</code> argument, however instead o
 When credentials are set on the Client using this method, the current <code>client_id</code> property in the credentials array, is used to retrieve a stored Token and if one is found, will set the Token on the Client so that authentication to the REST API works without having to re-authenticate. See the [Authentication](Authentication#storage) documentation for further details.
 
 ####login()
-Utilizes the [oauth2Token](SugarEndpoints#oauth2Token) Endpoint to login to a Sugar REST API. 
+Utilizes the [oauth2Token](SugarEndpoints#oauth2token) Endpoint to login to a Sugar REST API. 
 
 ####logout()
-Utilizes the [oauth2Logout](SugarEndpoints#oauth2Logout) Endpoint to logout of a Sugar REST API.
+Utilizes the [oauth2Logout](SugarEndpoints#oauth2logout) Endpoint to logout of a Sugar REST API.
 
 ####refreshToken()
-Utilizes the [oauth2Refresh](SugarEndpoints#oauth2Refresh) Endpoint to refresh the Client's token.
+Utilizes the [oauth2Refresh](SugarEndpoints#oauth2refresh) Endpoint to refresh the Client's token.
 
 ####setVersion()
 This method was added to support [Sugar REST API Endpoint Versioning](https://support.sugarcrm.com/Documentation/Sugar_Developer/Sugar_Developer_Guide_7.7/Integration/Web_Services/v10/Extending_Endpoints/#Endpoint_Versioning). By default the version of the Client is set to <code>10</code>, since the standard REST API Url is <code>$server/rest/v10/</code>. When you call <code>setVersion()</code> you will alter the configured API URL to be whatever number is passed in.
