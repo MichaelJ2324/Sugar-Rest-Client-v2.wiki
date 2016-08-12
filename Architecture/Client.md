@@ -4,19 +4,28 @@ SugarAPI\SDK\Client
 #Interface
 SugarAPI\SDK\Client\Interfaces\ClientInterface
 
+#Abstracts
+There are two Abstract Clients included in the Rest PHP Client Framework.
+
+| Name | Description |
+| -----| ----------- |
+| <code>SugarAPI\SDK\Client\Abstracts\AbstractClient</code> | A generic client implementation, that can be extended and altered for use with any REST API |
+| <code>SugarAPI\SDK\Client\Abstracts\AbstractSugarClient</code> | Extends the <code>AbstractClient</code> and implements all required logic to work strictly with the Sugar 7 REST API. Autoload's all of the Endpoint Objects for Sugar's API, as outlined in the [Endpoints](SugarEndpoints) documentation. |
+
 ##Methods
-###setServer($server)
+The following method descriptions align with the abstract implementation on the <code>AbstractClient</code>.
+###setServer()
 Set the server property on the Client object. Server property is used to define the API Url Property.
 ####Arguments
-| Name  | Type | Description |
-| ----- | ---- | ----------- |
+|           Name        |     Type     |            Description                |
+| --------------------- | ------------ | ------------------------------------- |
 | <code>$server</code>  | ___string___ | The server URL where the API resides  |
 ####Returns
 | Type | Description |
 | ---- | ----------- |
 | ___self___ | The current Client Object for method chaining  |
 
-###setCredentials(array $credentials)
+###setCredentials()
 Set the Authentication Credentials being used by the Client Object to authenticate to the API
 ####Arguments
 | Name  | Type | Description |
@@ -26,7 +35,6 @@ Set the Authentication Credentials being used by the Client Object to authentica
 | Type | Description |
 | ---- | ----------- |
 | ___self___ | The current Client Object for method chaining  |
-
 
 ###login()
 Login to the API using the configured credentials on the Client and store the authentication token.
@@ -61,7 +69,7 @@ Refresh the authentication token used by the client
 | ---- | ----------- |
 | SugarAPI\SDK\Exception\Authentication\AuthenticationException | For any errors returned from Token Refresh API Endpoint |
 
-###registerEndpoint($function,$Endpoint)
+###registerEndpoint()
 Register an Endpoint Object to a function/method name on the Client
 ####Arguments
 | Name  | Type | Description |
@@ -75,7 +83,7 @@ Register an Endpoint Object to a function/method name on the Client
 ####Exceptions
 | Type | Description |
 | ---- | ----------- |
-| SugarAPI\SDK\Exception\Endpoint\EndpointException | If Endpoint Class does not implement SugarAPI\SDK\Endpoint\Interfaces\EPInterface  |
+| SugarAPI\SDK\Exception\Endpoint\EndpointException | If Endpoint Class does not implement <code>SugarAPI\SDK\Endpoint\Interfaces\EPInterface</code>  |
 
 ###getServer()
 Get the configured server on the Client
@@ -124,7 +132,7 @@ Check if Client is currently authenticated to the API
 | ---- | ----------- |
 | ___boolean___ | Whether or not the Client is currently authenticated to the API  |
 
-###::storeToken($token,$client_id)
+###::storeToken()
 Static method to store an authentication token for later use by the Client object. Default uses Late Static Binding to store a token on the Client Object 
 for subsequent uses of the same Client in the same PHP process
 ####Arguments
@@ -148,7 +156,7 @@ Static method to get the stored authentication token for a particular Client
 | ---- | ----------- |
 | ___mixed___ | Returns NULL if no token is retrieved, otherwise returns the authentication token  |
 
-###::removeStoredToken($client_id)
+###::removeStoredToken()
 Static method to remove an authentication token from storage
 ####Arguments
 | Name  | Type | Description |
@@ -159,13 +167,40 @@ Static method to remove an authentication token from storage
 | ---- | ----------- |
 | ___boolean___ | Whether or not removal of the token from storage succeeded  |
 
-#Abstracts
-There are two Abstract Clients included in the Rest PHP Client Framework.
+##AbstractSugarClient
+There are a few alterations done to the <code>AbstractSugarClient</code> that tailor the Client for usage with the Sugar 7 REST API.
+###Methods
+####setCredentials()
+Set credentials utilizes the same <code>Array</code> argument, however instead of merely setting the <code>$credentials</code> property with the entire value passed into the method, it merges the passed in array with those values configured on the Client by default. This allows for passing just <code>username</code> and <code>password</code>.
 
-| Name | Description |
-| -----| ----------- |
-| <code>SugarAPI\SDK\Client\Abstracts\AbstractClient</code> | A generic client implementation, that can be extended and altered for use with any Rest API |
-| <code>SugarAPI\SDK\Client\Abstracts\AbstractSugarClient</code> | Extends the <code>AbstractClient</code> and implements all required logic to work strictly with the Sugar 7 REST API. Autoload's all of the Endpoint Objects for Sugar's API |
+When credentials are set on the Client using this method, the current <code>client_id</code> property in the credentials array, is used to retrieve a stored Token and if one is found, will set the Token on the Client so that authentication to the REST API works without having to re-authenticate. See the [Authentication](Authentication#storage) documentation for further details.
+
+####login()
+Utilizes the [oauth2Token](SugarEndpoints#oauth2Token) Endpoint to login to a Sugar REST API. 
+
+####logout()
+Utilizes the [oauth2Logout](SugarEndpoints#oauth2Logout) Endpoint to logout of a Sugar REST API.
+
+####refreshToken()
+Utilizes the [oauth2Refresh](SugarEndpoints#oauth2Refresh) Endpoint to refresh the Client's token.
+
+####setVersion()
+This method was added to support [Sugar REST API Endpoint Versioning](https://support.sugarcrm.com/Documentation/Sugar_Developer/Sugar_Developer_Guide_7.7/Integration/Web_Services/v10/Extending_Endpoints/#Endpoint_Versioning). By default the version of the Client is set to <code>10</code>, since the standard REST API Url is <code>$server/rest/v10/</code>. When you call <code>setVersion()</code> you will alter the configured API URL to be whatever number is passed in.
+####Arguments
+| Name  | Type | Description |
+| ----- | ---- | ----------- |
+| <code>$version</code>  | ___int___ |  The API version you wish to use. Passing in 12, results in <code>$server/rest/v12/</code> as the API URL.  |
+####Returns
+| Type | Description |
+| ---- | ----------- |
+| ___self___ | The current Client Object for method chaining  |
+
+####getVersion()
+Since the version can be changed for the API Url, this method was added to check what Version the Client is currently using.
+####Returns
+| Type | Description |
+| ---- | ----------- |
+| ___int___ | The current API Version  |
 
 #Implementations
 There is one included Client implementation with the REST PHP Client.
