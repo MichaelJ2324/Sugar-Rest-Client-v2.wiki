@@ -5,47 +5,97 @@ SugarAPI\SDK\Endpoint\
 SugarAPI\SDK\Endpoint\Interfaces\EndpointInterface
 
 ##Methods
-###setOptions(array $options);
-<code>@param array</code><br>
-<code>@return self</code><br>
-Set any options on the Endpoint, needed to manage the url, data, requests, response any logic really
+###setOptions();
+Set any options on the Endpoint that are needed to manage the url, data, requests, response any logic really
+####Arguments
+|           Name        |     Type     |            Description                |
+| --------------------- | ------------ | ------------------------------------- |
+| <code>$options</code>  | ___array___ | An array of options  |
+####Returns
+| Type | Description |
+| ---- | ----------- |
+| ___self___ | The current Endpoint Object for method chaining  |
 
-###setData($data);
-<code>@param $data</code><br>
-<code>@return self</code><br>
-Sets the data on the Endpoint Object, that will be passed to Request Object
+###setData();
+Sets the data on the Endpoint Object. This can be either the exact data that will be passed to the Request object, or a shorthand or altered set of data, that is then configured and passed to the Request
+####Arguments
+|           Name        |     Type     |            Description                |
+| --------------------- | ------------ | ------------------------------------- |
+| <code>$data</code>  | ___array___ | An array of data which will be parsed and passed to the Request  |
+####Returns
+| Type | Description |
+| ---- | ----------- |
+| ___self___ | The current Endpoint Object for method chaining  |
+
 
 ###setUrl($url);
-<code>@param $url</code><br>
-<code>@return self</code><br>
 Set the full URL that the Endpoint submits data to
+####Arguments
+|           Name        |     Type     |            Description                |
+| --------------------- | ------------ | ------------------------------------- |
+| <code>$url</code>  | ___string___ | The full URL the Endpoint submits data to  |
+####Returns
+| Type | Description |
+| ---- | ----------- |
+| ___self___ | The current Endpoint Object for method chaining  |
 
-###setRequest(RequestInterface $Request);
-<code>@param RequestInterface $Request</code><br>
-<code>@return self</code><br>
+###setRequest();
 Set the Request Object used by the Endpoint
+####Arguments
+|           Name        |     Type     |            Description                |
+| --------------------- | ------------ | ------------------------------------- |
+| <code>$Request</code>  | ___SugarAPI\SDK\Request\Interfaces\RequestInterface___ | The Request Object that is to be used by the Endpoint  |
+####Returns
+| Type | Description |
+| ---- | ----------- |
+| ___self___ | The current Endpoint Object for method chaining  |
 
 ###setResponse(ResponseInterface $Response);
-<code>@param ResponseInterface $Response</code><br>
-<code>@return self</code><br>
 Set the Response Object used by the Endpoint
+####Arguments
+|           Name        |     Type     |            Description                |
+| --------------------- | ------------ | ------------------------------------- |
+| <code>$Request</code>  | ___SugarAPI\SDK\Response\Interfaces\ResponseInterface___ | The Response Object that is to be used by the Endpoint  |
+####Returns
+| Type | Description |
+| ---- | ----------- |
+| ___self___ | The current Endpoint Object for method chaining  |
 
-###setAuth($accessToken);
-<code>@param mixed</code><br>
-<code>@return self</code><br>
-Configure authentication on the Endpoint
+###setAuth();
+Configure authentication on the Endpoint. In Sugar's REST API, this is used to store just the 'access_token' on the Endpoint, which can then be properly added to the Header of the Request.
+####Arguments
+|           Name        |     Type     |            Description                |
+| --------------------- | ------------ | ------------------------------------- |
+| <code>$token</code>  | ___mixed___ | The necessary authentication information that needs to be added to the Request  |
+####Returns
+| Type | Description |
+| ---- | ----------- |
+| ___self___ | The current Endpoint Object for method chaining  |
 
 ###authRequired();
-<code>@return boolean</code><br>
-Check if Authentication is needed
+Check if Authentication is required for this API Endpoint
+####Returns
+| Type | Description |
+| ---- | ----------- |
+| ___boolean___ | Whether or not authentication is required for this API Endpoint  |
 
 ###execute();
-<code>@return self</code><br>
 Execute the Endpoint Object, by sending the fully configured Request to the API Endpoint.
+####Returns
+| Type | Description |
+| ---- | ----------- |
+| ___self___ | The current Endpoint Object for method chaining  |
 
 ###getOptions();
-<code>@return array</code><br>
 Get the options configured on the Endpoint
+####Arguments
+|           Name        |     Type     |            Description                |
+| --------------------- | ------------ | ------------------------------------- |
+| <code>$Request</code>  | ___SugarAPI\SDK\Request\Interfaces\RequestInterface___ | The Request Object that is to be used by the Endpoint  |
+####Returns
+| Type | Description |
+| ---- | ----------- |
+| ___self___ | The current Endpoint Object for method chaining  |
 
 ###getUrl();
 <code>@return string</code><br>
