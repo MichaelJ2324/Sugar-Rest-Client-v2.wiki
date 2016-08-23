@@ -202,6 +202,51 @@ Since the version can be changed for the API Url, this method was added to check
 | ---- | ----------- |
 | ___int___ | The current API Version  |
 
+###::storeToken()
+Static method to store an authentication token for later use by the Client object. Default 'storage' uses Late Static Binding to store a token on the Client Object 
+for subsequent uses of the same Client in the same PHP process. Since the array of credentials is used for storage, the token is stored hierarchically client_id > platform > username i.e.
+<pre>
+array(
+  '<client_id>' => array(
+        '<platform>' => array(
+             '<username>' => $token
+         )
+   )
+);
+</pre>
+This allows for multiple tokens to be stored for the same client, if the client needs to utilize multiple user's or different platforms when connecting to the Sugar REST API.
+####Arguments
+| Name  | Type | Description |
+| ----- | ---- | ----------- |
+| <code>$token</code>  | ___mixed___ | The authentication token for the Client that is to be stored  |
+| <code>$credentials</code>  | ___array___ |The same set of credentials used to configure the Client for authentication  |
+####Returns
+| Type | Description |
+| ---- | ----------- |
+| ___boolean___ | Whether or not storage of the token completed  |
+
+###::getStoredToken()
+Static method to get the stored authentication token for a particular Client
+####Arguments
+| Name  | Type | Description |
+| ----- | ---- | ----------- |
+| <code>$credentials</code>  | ___array___ | The unique client ID |
+####Returns
+| Type | Description |
+| ---- | ----------- |
+| ___mixed___ | Returns NULL if no token is retrieved, otherwise returns the authentication token  |
+
+###::removeStoredToken()
+Static method to remove an authentication token from storage
+####Arguments
+| Name  | Type | Description |
+| ----- | ---- | ----------- |
+| <code>$credentials</code>  | ___array___ | The set of credentials used for the Client. |
+####Returns
+| Type | Description |
+| ---- | ----------- |
+| ___boolean___ | Whether or not removal of the token from storage succeeded  |
+
 #Implementations
 There is one included Client implementation with the REST PHP Client.
 
