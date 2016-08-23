@@ -13,7 +13,7 @@ There are two Abstract Clients included in the Rest PHP Client Framework.
 | <code>SugarAPI\SDK\Client\Abstracts\AbstractSugarClient</code> | Extends the <code>AbstractClient</code> and implements all required logic to work strictly with the Sugar 7 REST API. Autoload's all of the Endpoint Objects for Sugar's API, as outlined in the [Endpoints](SugarEndpoints) documentation. |
 
 ##Methods
-The following method descriptions align with the abstract implementation on the <code>AbstractClient</code>.
+The following method descriptions align with the abstract implementation on the <code>AbstractClient</code> Class.
 ###setServer()
 Set the server property on the Client object. Server property is used to define the API Url Property.
 ####Arguments
@@ -255,4 +255,3 @@ There is one included Client implementation with the REST PHP Client.
 | <code>SugarAPI\SDK\SugarAPI</code> | Extends the <code>AbstractSugarClient</code>, for quick use to access any Sugar REST API |
 
 Please see the [SugarAPI Client](SugarClientOverview) documentation for further instructions on usage.
-
