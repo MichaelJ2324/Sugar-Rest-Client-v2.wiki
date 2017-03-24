@@ -11,23 +11,23 @@ Each Endpoint listed below documents the following:
 4. The Example, shows the usage of the Endpoint and execution with the provided SugarAPI Client.
   * Please review the [Response](Response) documentation for further understanding of how to retrieve and utilize the responses from the API Endpoint after execution.
 
-#CRUD Methods
+# CRUD Methods
 Create, Read, Update and Delete records via the Sugar 7 REST API
-##createRecord()
+## createRecord()
 Create a record in a module.<br>
 Utilizes the  [\<module\> - POST](https://support.sugarcrm.com/Documentation/Sugar_Developer/Sugar_Developer_Guide_7.7/Integration/Web_Services/v10/Endpoints/module_POST/) API Endpoint
-###Class
+### Class
 SugarAPI\SDK\Endpoint\POST\Module
-###Arguments
+### Arguments
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | $module | ___string___ | The Sugar module you wish to create a record |
-###Execution
+### Execution
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | $record | ___array___ | An associative array defining the module fields and their values for the new record |
 
-###Example
+### Example
 <pre>
 $module = 'Accounts';
 $record = array(
@@ -39,17 +39,17 @@ $SugarAPI->login();
 $SugarAPI->createRecord($module)->execute($record);
 </pre>
 
-##getRecord()
+## getRecord()
 Retrieve a record from a module by its ID.<br>
 Utilizes the [\<module\>/:record - GET](https://support.sugarcrm.com/Documentation/Sugar_Developer/Sugar_Developer_Guide_7.7/Integration/Web_Services/v10/Endpoints/modulerecord_GET/) API Endpoint
-###Class
+### Class
 SugarAPI\SDK\Endpoint\GET\ModuleRecord
-###Arguments
+### Arguments
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | $module | ___string___ | The Sugar module of the record |
 | $id | ___string___ | The ID of the record you wish to retrieve |
-###Example
+### Example
 <pre>
 $module = 'Accounts';
 $id = '12345'
@@ -58,20 +58,20 @@ $SugarAPI->login();
 $SugarAPI->getRecord($module,$id)->execute();
 </pre>
  
-##filterRecords()
+## filterRecords()
 Retrieve a list of module records, and filter those records using the Filter API.<br>
 Utilizes the [\<module\>/filter - POST](https://support.sugarcrm.com/Documentation/Sugar_Developer/Sugar_Developer_Guide_7.7/Integration/Web_Services/v10/Endpoints/modulefilter_POST/) API Endpoint
-###Class
+### Class
 SugarAPI\SDK\Endpoint\POST\ModuleFilter
-###Arguments
+### Arguments
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | $module | ___string___ | The Sugar module you wish to retrieve records from |
-###Execution
+### Execution
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | $filterArgs | ___array___ | An associative array defining the arguments for the Filter API. See above linked article on the API Endpoint for the available arguments |
-###Example
+### Example
 <pre>
 $module = 'Accounts';
 $filterArgs = array(
@@ -89,21 +89,21 @@ $SugarAPI->login();
 $SugarAPI->filterRecords($module)->execute($filterArgs);
 </pre>
   
-##updateRecord()
+## updateRecord()
 Update a specific record in a module.<br>
 Utilizes the [\<module\>/:record - PUT](https://support.sugarcrm.com/Documentation/Sugar_Developer/Sugar_Developer_Guide_7.7/Integration/Web_Services/v10/Endpoints/modulerecord_PUT/) API Endpoint
-###Class
+### Class
 SugarAPI\SDK\Endpoint\PUT\ModuleRecord
-###Arguments
+### Arguments
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | $module | ___string___ | The Sugar module you wish to update a record in |
 | $id | ___string___ | The ID of the record |
-###Execution
+### Execution
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | $record | ___mixed___ | Could be an array or \StdClass Object that defines the record attributes that should be updated |
-###Example
+### Example
 <pre>
 $module = 'Accounts';
 $id = '12345';
@@ -115,17 +115,17 @@ $SugarAPI->login();
 $SugarAPI->updateRecord($module,$id)->execute($record);
 </pre>
 
-##deleteRecord()
+## deleteRecord()
 Delete a specific record in a module.<br>
 Utilizes the [\<module\>/:record - DELETE](https://support.sugarcrm.com/Documentation/Sugar_Developer/Sugar_Developer_Guide_7.7/Integration/Web_Services/v10/Endpoints/modulerecord_DELETE/) API Endpoint
-###Class
+### Class
 SugarAPI\SDK\Endpoint\DELETE\ModuleRecord
-###Arguments
+### Arguments
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | $module | ___string___ | The Sugar module you wish to delete a record in |
 | $id | ___string___ | The ID of the record |
-###Example
+### Example
 <pre>
 $module = 'Accounts';
 $id = '12345';
@@ -134,17 +134,17 @@ $SugarAPI->login();
 $SugarAPI->deleteRecord($module,$id)->execute();
 </pre>
  
-#Authentication
-##oauth2Token()
+# Authentication
+## oauth2Token()
 Login to Sugar REST API and retrieve an OAuth 2.0 Access Token.<br>
 Utilizes the [oauth2/token - POST](https://support.sugarcrm.com/Documentation/Sugar_Developer/Sugar_Developer_Guide_7.7/Integration/Web_Services/v10/Endpoints/oauth2token_POST/) API Endpoint
-###Class
+### Class
 SugarAPI\SDK\Endpoint\POST\OAuth2Token
-###Execution
+### Execution
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | $credentials | ___array___ | An associative array containing the required credentials for the Sugar API. The five properties that should be passed are client_id, client_secret, platform, username and password. |
-###Example
+### Example
 <pre>
 $credentials = array(
     'client_id' => 'test_client',
@@ -157,16 +157,16 @@ $SugarAPI = new \SugarAPI\SDK\SugarAPI();
 $SugarAPI->oauth2Token()->execute($credentials);
 </pre>
 
-##oauth2Refresh()
+## oauth2Refresh()
 Refresh an OAuth 2.0 authentication token for the Sugar REST API.<br>
 Utilizes the [oauth2/token - POST](https://support.sugarcrm.com/Documentation/Sugar_Developer/Sugar_Developer_Guide_7.7/Integration/Web_Services/v10/Endpoints/oauth2token_POST/) API Endpoint.
-###Class
+### Class
 SugarAPI\SDK\Endpoint\POST\RefreshToken
-###Execution
+### Execution
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | $refreshGrant | ___array___ | An associative array containing the required refresh grant properties for the Sugar API. The properties that should be passed are refresh_token, client_id, and client_secret. |
-###Example
+### Example
 <pre>
 $SugarAPI = new \SugarAPI\SDK\SugarAPI($server,$creds);
 $SugarAPI->login();
@@ -179,48 +179,48 @@ $refreshGrant = array(
 $SugarAPI->oauth2Refresh()->data($refreshGrant)->execute();
 </pre>
 
-##oauth2Logout()
+## oauth2Logout()
 Logout of the Sugar REST API.<br>
 Utilizes the [oauth2/logout - POST](https://support.sugarcrm.com/Documentation/Sugar_Developer/Sugar_Developer_Guide_7.7/Integration/Web_Services/v10/Endpoints/oauth2logout_POST/) API Endpoint
-###Class
+### Class
 SugarAPI\SDK\Endpoint\POST\OAuth2Logout
-###Example
+### Example
 <pre>
 $SugarAPI = new \SugarAPI\SDK\SugarAPI($server,$creds);
 $SugarAPI->login();
 $SugarAPI->oauth2Logout()->execute();
 </pre>
   
-#User
-##me()
+# User
+## me()
 Gets the Current User.<br>
 Utilizes the [me/ - GET](https://support.sugarcrm.com/Documentation/Sugar_Developer/Sugar_Developer_Guide_7.7/Integration/Web_Services/v10/Endpoints/me_GET/) API Endpoint
-###Class
+### Class
 SugarAPI\SDK\Endpoint\GET\Me
-###Example
+### Example
 <pre>
 $SugarAPI = new \SugarAPI\SDK\SugarAPI($server,$creds);
 $SugarAPI->login();
 $SugarAPI->me()->execute();
 </pre>
   
-#Relationships
-##createRelated()
+# Relationships
+## createRelated()
 Create a related record and link it to a module.<br>
 Utilizes the [\<module\>/:record/link/:relationship - POST](https://support.sugarcrm.com/Documentation/Sugar_Developer/Sugar_Developer_Guide_7.7/Integration/Web_Services/v10/Endpoints/modulerecordlinklink_name_POST/) API Endpoint
-###Class
+### Class
 SugarAPI\SDK\Endpoint\POST\ModuleRecordRelationship
-###Arguments
+### Arguments
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | $module | ___string___ | The Sugar module you wish to relate a record to |
 | $id | ___string___ | The ID of the record you are relating to |
 | $relationship_link | ___string___ | The name of the relationship link |
-###Execution
+### Execution
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | $record | ___mixed___ | Could be an array or \StdClass Object that defines the record attributes that should be created |
-###Example
+### Example
 <pre>
 $module = 'Accounts';
 $id = '12345';
@@ -234,22 +234,22 @@ $SugarAPI->login();
 $SugarAPI->createRelated($module,$id,$relationship_link)->execute($contactRecord);
 </pre>
 
-##filterRelated()
+## filterRelated()
 Get a list of related records to a particular module's record. Allows for filtering the related records using the Filter API.<br>
 Utilizes the [\<module\>/:record/link/:relationship - GET](https://support.sugarcrm.com/Documentation/Sugar_Developer/Sugar_Developer_Guide_7.7/Integration/Web_Services/v10/Endpoints/modulerecordlinklink_name_GET/) API Endpoint
-###Class
+### Class
 SugarAPI\SDK\Endpoint\GET\ModuleRecordRelationship
-###Arguments
+### Arguments
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | $module | ___string___ | The Sugar module you wish to retrieve related records from |
 | $id | ___string___ | The ID of the record you are retrieving the relationship from |
 | $relationship_link | ___string___ | The name of the relationship link |
-###Execution
+### Execution
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | $filterArgs | ___array___ | An associative array of the filter arguments used to alter the result set |
-###Example
+### Example
 <pre>
 $module = 'Accounts';
 $id = '12345';
@@ -270,19 +270,19 @@ $SugarAPI->login();
 $SugarAPI->filterRelated($module,$id,$relationship_link)->execute($filterArgs);
 </pre>
 
-##getRelated()
+## getRelated()
 Retrieve a record, related to a particular module's record.<br>
 Utilizes the [\<module\>/:record/link/:relationship/:record_id - GET]() API Endpoint
-###Class
+### Class
 SugarAPI\SDK\Endpoint\GET\ModuleRecordLinkRecord
-###Arguments
+### Arguments
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | $module | ___string___ | The Sugar module you wish to retrieve related records from |
 | $id | ___string___ | The ID of the record you are retrieving the relationship from |
 | $relationship_link | ___string___ | The name of the relationship link |
 | $related_id | ___string___ | The ID of the related record |
-###Example
+### Example
 <pre>
 $module = 'Accounts';
 $id = '12345';
@@ -293,19 +293,19 @@ $SugarAPI->login();
 $SugarAPI->getRelated($module,$id,$relationship_link,$related_id)->execute();
 </pre>
 
-##linkRecords()
+## linkRecords()
 Relate two records from different modules based on their ID's and the mutual relationship link.<br>
 Utilizes the [\<module\>/:record/link/:relationship/:record_id - POST](https://support.sugarcrm.com/Documentation/Sugar_Developer/Sugar_Developer_Guide_7.7/Integration/Web_Services/v10/Endpoints/modulerecordlinklink_nameremote_id_POST/) API Endpoint
-###Class
+### Class
 SugarAPI\SDK\Endpoint\POST\ModuleRecordLinkRecord
-###Arguments
+### Arguments
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | $module | ___string___ | The Sugar module you wish to retrieve related records from |
 | $id | ___string___ | The ID of the record you are retrieving the relationship from |
 | $relationship_link | ___string___ | The name of the relationship link |
 | $related_id | ___string___ | The ID of the related record |
-###Example
+### Example
 <pre>
 $module = 'Accounts';
 $id = '12345';
@@ -316,19 +316,19 @@ $SugarAPI->login();
 $SugarAPI->linkRecords($module,$id,$relationship_link,$related_id)->execute();
 </pre>
 
-##unlinkRecords()
+## unlinkRecords()
 Unlink the relationship between two records.<br>
 Utilizes the [\<module\>/:record/link/:relationship/:record_id - DELETE](https://support.sugarcrm.com/Documentation/Sugar_Developer/Sugar_Developer_Guide_7.7/Integration/Web_Services/v10/Endpoints/modulerecordlinklink_nameremote_id_DELETE/) API Endpoint
-###Class
+### Class
 SugarAPI\SDK\Endpoint\DELETE\ModuleRecordLinkRecord
-###Arguments
+### Arguments
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | $module | ___string___ | The Sugar module you wish to unlink related records from |
 | $id | ___string___ | The ID of the record you are removing the relationship from |
 | $relationship_link | ___string___ | The name of the relationship link |
 | $related_id | ___string___ | The ID of the related record |
-###Example
+### Example
 <pre>
 $module = 'Accounts';
 $id = '12345';
@@ -339,17 +339,17 @@ $SugarAPI->login();
 $SugarAPI->unlinkRecords($module,$id,$relationship_link,$related_id)->execute();
 </pre>
   
-#Global Search
-##search()
+# Global Search
+## search()
 Search all modules of the system for a particular criteria.<br>
 Utilizes the [search - GET](https://support.sugarcrm.com/Documentation/Sugar_Developer/Sugar_Developer_Guide_7.7/Integration/Web_Services/v10/Endpoints/search_GET/) API Endpoint
-###Class
+### Class
 SugarAPI\SDK\Endpoint\GET\Search
-###Execution
+### Execution
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | $searchArgs | ___array___ | An associative array with the Search arguments |
-###Example
+### Example
 <pre>
 $searchArgs = array(
     'max_num' => 100,
@@ -361,18 +361,18 @@ $SugarAPI->login();
 $SugarAPI->search()->execute($searchArgs);
 </pre>
 
-#Bulk API
-##bulk()
+# Bulk API
+## bulk()
 The Bulk API allows for multiple requests to be submitted to the API at once, and all of the response returned accordingly.
 A typical usage of this, might be to request a specific record, and various relationships all at once.<br>
 Utilizes the [bulk - POST]() API Endpoint
-###Class
+### Class
 SugarAPI\SDK\Endpoint\POST\Bulk
-###Execution
+### Execution
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | $endpoints | ___array___ | An array of Endpoint Objects |
-###Example
+### Example
 <pre>
 $SugarAPI = new \SugarAPI\SDK\SugarAPI($server,$creds);
 $SugarAPI->login();
@@ -388,23 +388,23 @@ $BulkCall = $SugarAPI->bulk()->execute(array(
 ));
 </pre>
 
-#File Manipulation
-##attachFile()
+# File Manipulation
+## attachFile()
 Upload a file to a record. This will add a new file, or overwrite an existing file. Only works on modules that contain a 'file' type field, such as the stock Notes module.<br>
 Utilizes the [\<module\>/:record/file/:field - POST]() API Endpoint
-###Class
+### Class
 SugarAPI\SDK\Endpoint\POST\ModuleRecordFileField
-###Arguments
+### Arguments
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | $module | ___string___ | The Sugar module you wish to attach a file to |
 | $id | ___string___ | The ID of the record you are adding the file to |
 | $file_field | ___string___ | The name of the "file" type field on the module |
-###Execution
+### Execution
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | $file | ___string___ | The path of the file to be uploaded |
-###Example
+### Example
 <pre>
 $module = 'Notes';
 $id = '12345';
@@ -415,18 +415,18 @@ $SugarAPI->login();
 $SugarAPI->attachFile($module,$id,$file_field)->execute($file);
 </pre>
 
-##getAttachment()
+## getAttachment()
 Download attached files from records. Only works on modules that contain a 'file' type field, such as the stock Notes module.<br>
 Utilizes the [\<module\>/:record/file/:field - GET]() API Endpoint
-###Class
+### Class
 SugarAPI\SDK\Endpoint\GET\ModuleRecordFileField
-###Arguments
+### Arguments
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | $module | ___string___ | The Sugar module you wish to attach a file to |
 | $id | ___string___ | The ID of the record you are adding the file to |
 | $file_field | ___string___ | The name of the "file" type field on the module |
-###Execution
+### Execution
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | $downloadDir | ___string___ | The path of the file to be uploaded |
@@ -434,7 +434,7 @@ SugarAPI\SDK\Endpoint\GET\ModuleRecordFileField
 > If the download directory is not set, a temp directory is created to store the file using the PHP Temp directory functionality.
 > Please review the [File Response](Response#file) documentation for usage on how to retrieve the downloaded file.
 
-###Example
+### Example
 <pre>
 $module = 'Notes';
 $id = '12345';
@@ -445,18 +445,18 @@ $SugarAPI->login();
 $SugarAPI->getAttachment($module,$id,$file_field)->downloadTo($downloadDir)->execute();
 </pre>
 
-##deleteFile()
+## deleteFile()
 Delete a file from a record. Only works on modules that contain a 'file' type field, such as the stock Notes module.<br>
 Utilizes the [\<module\>/:record/file/:field - DELETE](https://support.sugarcrm.com/Documentation/Sugar_Developer/Sugar_Developer_Guide_7.7/Integration/Web_Services/v10/Endpoints/modulerecordfilefield_DELETE/) API Endpoint
-###Class
+### Class
 SugarAPI\SDK\Endpoint\DELETE\ModuleRecordFileField
-###Arguments
+### Arguments
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | $module | ___string___ | The Sugar module you wish to attach a file to |
 | $id | ___string___ | The ID of the record you are adding the file to |
 | $file_field | ___string___ | The name of the "file" type field on the module |
-###Example
+### Example
 <pre>
 $module = 'Notes';
 $id = '12345';
@@ -466,18 +466,18 @@ $SugarAPI->login();
 $SugarAPI->deleteFile($module,$id,$file_field)->execute();
 </pre>
  
-#Other Methods
-##favorite()
+# Other Methods
+## favorite()
 Mark a module record as a favorite.<br>
 Utilizes the [\<module\>/:record/favorite - PUT](https://support.sugarcrm.com/Documentation/Sugar_Developer/Sugar_Developer_Guide_7.7/Integration/Web_Services/v10/Endpoints/modulerecordfavorite_PUT/) API Endpoint
-###Class
+### Class
 SugarAPI\SDK\Endpoint\PUT\ModuleRecordFavorite
-###Arguments
+### Arguments
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | $module | ___string___ | The Sugar module where the record resides |
 | $id | ___string___ | The ID of the record you are adding as a favorite |
-###Example
+### Example
 <pre>
 $module = 'Accounts';
 $id = '12345';
@@ -486,17 +486,17 @@ $SugarAPI->login();
 $SugarAPI->favorite($module,$id)->execute();
 </pre>
 
-##unfavortie()
+## unfavortie()
 Unmark a module record as a favorite.<br>
 Utilizes the [\<module\>/:record/favorite - DELETE](https://support.sugarcrm.com/Documentation/Sugar_Developer/Sugar_Developer_Guide_7.7/Integration/Web_Services/v10/Endpoints/modulerecordfavorite_DELETE/) API Endpoint
-###Class
+### Class
 SugarAPI\SDK\Endpoint\DELETE\ModuleRecordFavorite
-###Arguments
+### Arguments
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | $module | ___string___ | The Sugar module where the record resides |
 | $id | ___string___ | The ID of the record you are adding as a favorite |
-###Example
+### Example
 <pre>
 $module = 'Accounts';
 $id = '12345';
@@ -505,12 +505,12 @@ $SugarAPI->login();
 $SugarAPI->unfavorite($module,$id)->execute();
 </pre>
 
-##ping()
+## ping()
 Ping the Sugar REST API.<br>
 Utilizes the [ping - GET](https://support.sugarcrm.com/Documentation/Sugar_Developer/Sugar_Developer_Guide_7.7/Integration/Web_Services/v10/Endpoints/ping_GET/) API Endpoint
-###Class
+### Class
 SugarAPI\SDK\Endpoint\GET\Ping
-###Example
+### Example
 <pre>
 $SugarAPI = new \SugarAPI\SDK\SugarAPI($server,$creds);
 $SugarAPI->login();
