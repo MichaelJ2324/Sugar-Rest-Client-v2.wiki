@@ -1,6 +1,6 @@
-#SugarCRM REST PHP Client
+# SugarCRM REST PHP Client
 
-##Architecture
+## Architecture
 There are four main components to the PHP REST Client
 * [Client](Client)
  * The main object used to make calls to the API. It authenticates and manages authentication to the API throughout the usage of the Object lifespan.
@@ -13,10 +13,10 @@ There are four main components to the PHP REST Client
 
 These four areas are designated by the folder structure in the <code>src/</code> directory of the repository.
 
-##SugarAPI Client
+## SugarAPI Client
 The Sugar REST PHP Client lays out a framework for easily working with the Sugar 7 REST API. It also includes a default Client that can be quickly accessed to connect to a server. Review the [SugarAPI Client](SugarClientOverview) documentation for usage of that Client to get your development started.
 
-#Contributing
+# Contributing
 As of right now, version 1.x is being maintained, and in order for the Sugar REST PHP Client to work well for all, version 1.x will not change in the overarching usage of architecture and the usage of the Sugar Client. That being said, if a Bug is found when using the Sugar REST PHP Client please [submit an issue](https://github.com/sugarcrm/rest-php-client/issues), and if you have a solution, submit a Pull Request for that issue. We will try to resolve Bugs as quickly as possible, and release a new version with those Bug fixes.
 
 As far as adding functionality goes, if you would like other Endpoints that are not already included in the Sugar REST PHP Client, we would be more than happy to add those in for version 1.x. What we will not do with version 1.x, is alter the current usages of Endpoints (such as their dynamic function names), as we want to maintain backwards compatibility with any code that may be using the framework. You can submit an feature requests via the [Github Issues](https://github.com/sugarcrm/rest-php-client/issues) page as well.
