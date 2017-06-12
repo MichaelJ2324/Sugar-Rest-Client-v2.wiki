@@ -1,38 +1,38 @@
-#Namespace
+# Namespace
 SugarAPI\SDK\Response\
 
-#Interface
+# Interface
 SugarAPI\SDK\Client\Interfaces\ClientInterface
 
-##Methods
+## Methods
 
-###setCurlResponse($curlResponse);
+### setCurlResponse($curlResponse);
 Provide the Raw Curl Response resource from curl_exec
 @param mixed $curlResponse
 @return self
 
-###getStatus();
+### getStatus();
 Get the Response HTTP Status Code
 @return string
 
-###getBody();
+### getBody();
 Get the Response Body
 @return string
 
-###getHeaders();
+### getHeaders();
 Get the Response Headers
 @return string
 
-###getInfo();
+### getInfo();
 Get the Information about the Curl Request
 @return array
 
-###getError();
+### getError();
 Get the Request Errors if they occurred
 @return string|boolean
 
-#Abstracts
+# Abstracts
 
-#Implementations
+# Implementations
 
-#Usage
+# Usage
