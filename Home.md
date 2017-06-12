@@ -3,13 +3,13 @@
 ## Architecture
 There are four main components to the PHP REST Client
 * [Client](Client)
- * The main object used to make calls to the API. It authenticates and manages authentication to the API throughout the usage of the Object lifespan.
+  * The main object used to make calls to the API. It authenticates and manages authentication to the API throughout the usage of the Object lifespan.
 * [Endpoint](Endpoint)
- * A specific Endpoint of the API. Manages the Endpoint URL, Data, Request and Response.
+  * A specific Endpoint of the API. Manages the Endpoint URL, Data, Request and Response.
 * [Requests](Request)
- * An object for manipulating Curl, without having to dig into Curl itself.
+  * An object for manipulating Curl, without having to dig into Curl itself.
 * [Response](Response)
- * An object for manipulating the Curl Response, and providing a way to customize and process the data received in a meaningful way.
+  * An object for manipulating the Curl Response, and providing a way to customize and process the data received in a meaningful way.
 
 These four areas are designated by the folder structure in the <code>src/</code> directory of the repository.
 
