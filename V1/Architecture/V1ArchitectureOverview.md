@@ -1,4 +1,4 @@
-<img src='./imgs/architecture.png' alt='Architecture Overview' />
+<img src='./imgs/v1_architecture.png' alt='Architecture Overview' />
 
 # Client
 A Client Object does the following:
